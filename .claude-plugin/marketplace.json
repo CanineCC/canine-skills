@@ -8,7 +8,7 @@
     {
       "name": "cca",
       "source": "./cca",
-      "description": "Skills that work from the scan (compare your AI's own review with it, plan the next sprint from it), /cca-fix and /cca-scan. They read from the cca MCP server, which you add yourself"
+      "description": "Skills that work from the scan (compare your AI's own review with it, plan the next sprint from it, a value changelog of a release, your team's feedback to the scan's makers), skills that need no scan (architecture, module boundaries, change review, test-first), /cca-fix and /cca-scan. The scan skills read from the cca MCP server, which you add yourself"
     },
     {
       "name": "assay",

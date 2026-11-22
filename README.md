@@ -2,9 +2,11 @@
 
 Skills for your own AI tool from Canine Development, for the work where our scan of your codebase changes the answer: your AI
 reviews the most important files itself and then compares its review with the scan (what both found, what only one found), and it
-plans your next sprint from the scan, fitted to the time you have. Your AI writes, at your cost and in your words; the scan gives it
+plans your next sprint from the scan, fitted to the time you have, and it writes a value changelog of a release for the people who
+decide on the product. Your AI writes, at your cost and in your words; the scan gives it
 what reading files cannot: the whole repository at once, its git history, today's vulnerability databases and whether earlier fixes
-held. Open source (MIT).
+held. Four more skills work from your repository alone, with no scan: improve the architecture where it hurts, lock today's module
+boundaries into a check, review a change against the whole repository, and build test-first. Open source (MIT).
 
 ## Get them
 
@@ -58,12 +60,19 @@ One MCP server for every product: `/mcp/cca`.
   address is `https://api.canine.dev` unless `CCA_API_URL` says otherwise), waits for the run and reads the scores and open
   findings into the session. It measures the default branch's latest pushed commit, never local changes. It pre-approves only its
   own script.
-- **Skills** (`skills/`): `compare` (your AI reviews a few files itself, then compares with what the scan found: found by both,
-  only by the scan, only by your AI) and `sprint-planning` (what to take into the next sprint, security first, fitted to the
-  capacity, with what stays out and why). In each, the scan is your AI's map: it has read the whole repository, its git history and the
+- **Skills that use the scan** (`skills/`): `compare` (your AI reviews a few files itself, then compares with what the scan found:
+  found by both, only by the scan, only by your AI), `sprint-planning` (what to take into the next sprint, security first, fitted to
+  the capacity, with what stays out and why) and `value-changelog` (what a release gave the business, which risks it closed and what
+  is still at risk, each backed by its commits) and `feedback` (your team's feedback to the scan's makers after a round of work: what
+  confused, a rule that fights a deliberate choice, friction, ideas, value and praise, each with its evidence, sent one point at a
+  time after you say yes, and their answers read back). In each, the scan is your AI's map: it has read the whole repository, its git history and the
   vulnerability databases, so your AI knows where to look, then opens those files itself, checks each finding in context and adds
   what only reading shows, keeping what the scan measured apart from what it saw. Your AI uses them when you ask for that kind of
   work.
+- **Skills that need no scan** (`skills/`): `improve-architecture` (the few structural changes worth making, best first, each with
+  its evidence, size and the check that keeps it), `lock-boundaries` (today's module boundaries as a check in your own tests or CI,
+  proved to fail on a new breach), `review-change` (a branch or pull request against the whole repository: copies, partner files,
+  dependency direction, earlier fixes) and `test-first` (red, then green, reusing what exists). They work from git and your files.
 - **Reminder:** when a change touches C#, Java, Kotlin or Scala, a Stop hook reminds the agent to run `check_dependencies` before
   reporting the work done. It never blocks. Turn it off with `CCA_NUDGE=off`.
 

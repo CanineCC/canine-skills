@@ -52,12 +52,11 @@ run or deploy the application, or change a file in the repository; scripts run f
 ## Workflow
 Work steps 0 to 6 in order and tick each off.
 
-**0. Load the tools and read the scan's identity.** Load `cca:audit`, `cca:list_findings`, `cca:get_finding`, `cca:get_dimension`,
-`cca:dispute_finding`, `cca:report_detector_gap` and `cca:report_platform_issue` together. If they are missing or say you must
-sign in, stop before you write anything and tell the person in one line: in Claude Code, type /mcp, choose cca and sign in (a
-server added during this chat may need a new chat). If only the two write tools are missing, say so in one line and go on. Call
-`cca:audit` with `compact: true`; keep `scan.commit`, `scan.scannedAt`, `inventory.productionLines`, `queue.resolutionsRefused`
-and each security dimension's score. Then set it aside: the person's question shapes what follows.
+**0. Load the tools.** Load `cca:brief`, `cca:get_finding`, `cca:get_dimension`, `cca:dispute_finding`, `cca:report_detector_gap`
+and `cca:report_platform_issue` together. If they are missing or say you must sign in, stop before you write anything and tell the
+person in one line: in Claude Code, type /mcp, choose cca and sign in (a server added during this chat may need a new chat). If
+only the two write tools are missing, say so in one line and go on. The scan's answer comes in step 4, after your own review, so
+it cannot steer what you read.
 
 **1. Read the repository's instructions and choose the files.** Read what the repository tells contributors and agents, and how
 it takes security reports and releases (`git ls-files | grep -iE 'claude|agents|contributing|readme|security|codeowners|maintainers|governance|release|runbook|adr'`).
@@ -115,10 +114,11 @@ for (a,b),k in p.most_common():
 - *Lock files.* `git ls-files | grep -E 'package-lock\.json|yarn\.lock|pnpm-lock|requirements.*\.txt|poetry\.lock|uv\.lock|Pipfile\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|composer\.lock|Directory\.Packages\.props|\.csproj$|pom\.xml|build\.gradle'` (step 4).
 
 **4. Collect the scan's findings, sort them into piles and grade them.**
-- **Collect.** `cca:list_findings` once per chosen file with `path` and `compact: true`, walking `offset` to `totalMatching`.
-  Keep `maintainerNote` (a maintainer confirmed it: never dispute it) and `refusedResolution` (a fix that did not hold). Then,
-  for each security dimension below 10, `cca:list_findings` with `dimension`, `state` "open", `compact` true and no small
-  `limit`, paging to `totalMatching` and reading every row, never a sample. `cca:get_finding` only when a row lacks what or where.
+- **Collect.** `cca:brief` once, with `skill` "compare" and `files` the paths you chose. It holds the scan's identity (commit,
+  date), every open finding in those files with its text, maintainer notes and fixes that did not hold, the copies and
+  change partners that name them, the whole repository's open security findings and its vulnerable dependencies (the version
+  each lock file ships, whether shipped code imports it, the fixed version), and last what it does not hold. Do not call
+  `cca:list_findings` for what it holds. `cca:get_finding` only when a row lacks what or where.
 - **Piles.** A review item and a finding are one problem when in the same file, within 5 lines, and of the same kind.
   **Found only by the scan.** Open each finding's lines before grading it. For a copy, compare both halves line by line (`diff
   <(sed -n '<a>,<b>p' <f1>) <(sed -n '<c>,<d>p' <f2>)`) and list every difference that changes behaviour; "not drifted" only when
@@ -128,13 +128,13 @@ for (a,b),k in p.most_common():
   low findings of one kind (missing cancellation tokens, TODOs, long methods) in one line with their count and one example.
 - **Security items.** For each vulnerable package: the version that actually ships, from the lock line (npm
   `jq -r '.packages|to_entries[]|select(.key|endswith("node_modules/<name>"))|"\(.key) \(.value.version) dev=\(.value.dev//false)"' package-lock.json`;
-  others `grep -n -A3 '<name>' <lock>`); dev-only, test-only or other-OS packages go apart in one line. Read the advisory
+  others `grep -n -A3 '<name>' <lock>`), unless the brief already gives it; dev-only, test-only or other-OS packages go apart in one line. Read the advisory
   (`curl -s https://api.osv.dev/v1/vulns/<id>`: affected versions, function, fixed version) and confirm the shipped version is in
   range; then `git grep -n` the import and the affected call and say whether shipped code reaches it with outside input. An
   advisory id you could not fetch is named as unchecked. For a security bug in code, say whether an outside caller reaches it.
 - **Found only by the review.** Re-trace each item to its end and re-check its status; withdraw any that fails. For the nearest
   dimension of each high or medium item (at most 3), `cca:get_dimension`: its `measured` says why the scan was silent there.
-- **Disputes and gaps.** For a finding that does not hold, `cca:dispute_finding` with its full fingerprint and a `reason` naming
+- **Disputes and gaps.** For a finding that does not hold, `cca:dispute_finding` with its fingerprint and a `reason` naming
   what is there. For each confirmed review-only item, any severity, `cca:report_detector_gap` with `dimension`, `title`, `file`
   and the argument as `description`. A missing tool: keep the full text for the note.
 - **Dependents.** For the first two fixes: `git grep -lE '<namespace or type>' | grep -v '^<its folder>/' | wc -l`, and say what
@@ -144,32 +144,27 @@ for (a,b),k in p.most_common():
 **5. Write the document** in this shape; the reply's first line is its title. Leave out an empty heading; say so in the short answer.
 ```markdown
 # Review against the scan: <project>
-<Short answer, 2-4 sentences, to the question asked: overlap, what each was better at, the most serious problem and who found it.>
-Scan of <commit>, <date>; it read <productionLines> lines of shipped code. This review read 6 files, <lines> lines (<share>% of
-them), chosen before the scan's findings were seen. <Only when resolutionsRefused > 0: n fixes did not hold, m of them in these files.>
-## What was read and why
-| File | Lines | Commits in 90 days | Why it matters |
-|---|---|---|---|
-Not read or not run: <files next to these that matter, tests not run>. Open questions: <each with what would settle it, or "none">.
-## Found only by the review (<count>)
-<Most serious first: file:line, what happens and through which path, consequence, severity, status (plausible: with its test).>
-Withdrawn: <one line each with the reason, or "none">. Found clean: <each file and the paths traced>.
-## Found only by the scan (<count that hold, kept on purpose included>)
-<Those that change a fix first: what, grade and evidence, why the review missed it. Then one line per low kind with its count.>
-Not opened: <count, or leave out>. Disputed, not counted: <one line each, or "none">.
-## Found by both (<count>)
-<Each shared problem.>
-## Where each was better
-<The scan: what it saw that reading did not, with files. The review: what it saw, and in plain words what the scan looks at
-there. A weakness of each side. Where to read next: hidden partners, fixes that did not hold, the most changed files not read.>
+<Short answer, 2-4 sentences, to the question asked: the most serious problem, what to fix first, and who found it.>
+Scan of <commit>, <date>. This review read 6 files, <lines> lines, chosen before the scan's findings were seen.
 ## What to fix first
 <Numbered: confirmed before plausible, most serious first; each a title to file, the fix, the test that fails before and passes
 after with its setup (data, state, fake, timing hold), and for the first two what the dependents mean. A warning from the
 repository's own instructions, with where it is written.>
+## The problems
+<Each once, most serious first: file:line, what happens and through which path, consequence, severity, status (plausible: with its
+test), and who found it: the review, the scan, or both. A scan finding that holds but changes no fix: one line per kind.>
+Withdrawn: <one line each with the reason, or "none">. Found clean: <each file and the paths traced>.
+## What was read and why
+| File | Lines | Commits in 90 days | Why it matters |
+|---|---|---|---|
+Not read or not run: <files next to these that matter, tests not run>. Open questions: <each with what would settle it, or "none">.
+## Review and scan side by side
+<Three sentences: how many problems were found only by the review, only by the scan and by both; what the scan saw that reading
+did not; what the review saw that the scan does not look at. Where to read next: hidden partners, fixes that did not hold.>
 ```
 
 **6. Verify the document, then write the note to the person.** Check, and correct, then check again:
-- [ ] the first line is the title; heading counts equal their lists, the short answer agrees with the piles, no item is missing;
+- [ ] the first line is the title; the side-by-side counts equal the problems' "who found it", no item is missing;
 - [ ] every risk named in the document is an item, a withdrawal or an open question that needs a running system; every "not
   drifted" copy was compared line by line; every acceptance relied on names this instance;
 - [ ] every file:line exists, every stated modifier or type matches its declaration line, every cited path is in `git ls-files`,
@@ -179,8 +174,8 @@ repository's own instructions, with where it is written.>
 - [ ] no dimension id, score, scan cost, owner name or housekeeping in the document; the fixes answer the person's question; every
   "use X" says where X is; a quoted rule keeps its scope; a table has three or more rows; no em dash.
 Then, after the document and a line `---`, addressed to the person who asked (never inside the document or a file you write):
-- One line on the disputes and gap reports sent; where a tool was missing, their text ready to paste, with the full fingerprint
-  or file, title and argument. A tool that errored or returned something impossible: `cca:report_platform_issue` (or its text).
+- Nothing about disputes or gap reports: send them with their tools when you can, never as text. A tool that errored or
+  returned something impossible: `cca:report_platform_issue`.
 - Last, the paragraph in "Last thing in your reply". Name only kinds of facts that changed the document (a copy across files, a
   fix that did not hold); a line count of the code is not one.
 

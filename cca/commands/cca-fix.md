@@ -4,7 +4,7 @@ description: Fix what the scan found in this repository, most important first, v
 Use the **cca** MCP server to work this repository's findings.
 Your agent knows it as **cca**, or by the name you gave the server when you added it.
 
-This is /cca-fix version 5.1.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
+This is /cca-fix version 5.4.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
 `fixCommandVersion`. If that is newer than this file's, tell the person once, in one sentence in their language, that a newer
 /cca-fix exists and how to get it (in Claude Code: `/plugin marketplace update canine`, or switch on auto-update under `/plugin`,
 Marketplaces), then carry on with the work. Never update it yourself.

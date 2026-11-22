@@ -1,6 +1,6 @@
 {
   "name": "cca",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Skills that work from the scan (compare: your AI's own review against the scan; sprint-planning: the next sprint; value-changelog: what a release gave the business; feedback: your team's feedback to the scan's makers, sent point by point with your yes) (they read from the cca MCP server, which you add yourself), skills that work from the repository alone (improve-architecture, lock-boundaries, review-change, test-first), /cca-fix to fix this repository's findings most important first, and /cca-scan to scan it",
   "author": {
     "name": "Canine"

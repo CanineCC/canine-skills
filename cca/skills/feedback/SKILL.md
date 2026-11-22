@@ -63,8 +63,8 @@ up on. Then the server, in one round of calls:
 - `cca:audit` (compact): the queue (`resolutionsRefused`, `resolutionsPending`, `refusedResolution`: a fix the scan did not take,
   such as an explanation it did not read), `gapReports` (`open`: every missed-problem report still waiting, by name; `latest`: the decided ones with their reasons), and
   the advice items;
-- `cca:get_trend`: each scan's commit and score and the marks (a move with no commit and no mark is a confusing point); say
-  plainly when it does not reach back to the period's start.
+- `cca:get_trend` with `since` the period's first day (YYYY-MM-DD): every scan in the period with its commit and score, and the
+  marks (a move with no commit and no mark is a confusing point).
 Then the repository: `git log --since=<period start> --format='%h %ad %s' --date=short` (merges included: pull requests carry the
 team's own account of what they fixed and why), and the decisions the team wrote down (ADRs, a decisions folder, CLAUDE.md,
 SECURITY.md, DEPLOY or release notes, BACKUP or runbooks, changed in the period or cited by a finding).

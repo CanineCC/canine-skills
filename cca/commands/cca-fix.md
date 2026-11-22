@@ -4,7 +4,7 @@ description: Fix what the scan found in this repository, most important first, v
 Use the **cca** MCP server to work this repository's findings.
 Your agent knows it as **cca**, or by the name you gave the server when you added it.
 
-This is /cca-fix version 5.4.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
+This is /cca-fix version 5.5.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
 `fixCommandVersion`. If that is newer than this file's, tell the person once, in one sentence in their language, that a newer
 /cca-fix exists and how to get it (in Claude Code: `/plugin marketplace update canine`, or switch on auto-update under `/plugin`,
 Marketplaces), then carry on with the work. Never update it yourself.
@@ -23,6 +23,10 @@ freezes the defect, a list of exceptions). Never call a correct finding a matter
 you fix it or accept it.
 
 Loop:
+0. **First, the repository.** Run `git remote get-url origin` in the folder you work in and call `use_repository` with what it
+   prints. It answers the repository every later call is for. If it refuses, tell the person its words and stop: never work a
+   repository other than the one in this folder. (A fork: try `git remote get-url upstream`. No folder at all: `list_my_repositories`,
+   and ask the person which.)
 1. Call `next_task`. It gives you the next cause, fully briefed: what to do, every instance (file:line and fingerprint), the
    `causeKey` and a `progress` block. A packet carries at most 50 instances; when a cause has more, work them and call again.
 2. Give the cause **one of three endings**:

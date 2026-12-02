@@ -1,0 +1,3 @@
+# Every exemption from a compiler, Dialyzer, xref or Elvis check, one line each: <path>: <exemption>  # ADR-nnnn why
+# Checked by warning_exemptions_are_listed_tests.erl: an exemption not listed here fails, and so does a line whose
+# exemption is gone. Remove a line when its exemption is removed; add one only with the person's yes.

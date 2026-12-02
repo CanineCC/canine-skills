@@ -1,0 +1,16 @@
+# detekt rules that carry an ADR. Merged over detekt's defaults (buildUponDefaultConfig = true); put it at the root.
+# Every entry's reason starts with the ADR id, so a breach names the decision. ForbiddenMethodCall needs type resolution:
+# it reports only in the detektMain / detektTest tasks (multiplatform: detektJvmMain), never in the plain `detekt` task.
+style:
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - value: 'java.time.LocalDateTime.now'
+        reason: 'ADR-0003 time comes from the injected java.time.Clock, never the system clock'
+      - value: 'java.time.Instant.now'
+        reason: 'ADR-0003 time comes from the injected java.time.Clock, never the system clock'
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'java.sql.*'
+        reason: 'ADR-0004 only the repositories in infrastructure talk to the database'

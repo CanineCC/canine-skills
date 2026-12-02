@@ -1,0 +1,9 @@
+# Banned APIs, read by forbiddenapis (de.thetaphi:forbiddenapis) at the repository root.
+# One signature per line; the message after '@' (or the @defaultMessage above it) names the decision, and the build
+# prints it on every breach. Exempt one method with @SuppressForbidden and the reason, never a whole module.
+
+@defaultMessage ADR-0003 time comes from the injected java.time.Clock, never the system clock
+java.time.LocalDateTime#now()
+java.time.LocalDate#now()
+java.time.Instant#now()
+java.lang.System#currentTimeMillis()

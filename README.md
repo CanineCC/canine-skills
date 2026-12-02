@@ -72,9 +72,31 @@ One MCP server for every product: `/mcp/cca`.
 - **Skills that need no scan** (`skills/`): `improve-architecture` (the few structural changes worth making, best first, each with
   its evidence, size and the check that keeps it), `lock-boundaries` (today's module boundaries as a check in your own tests or CI,
   proved to fail on a new breach), `review-change` (a branch or pull request against the whole repository: copies, partner files,
-  dependency direction, earlier fixes) and `test-first` (red, then green, reusing what exists). They work from git and your files.
+  dependency direction, earlier fixes) and `test-first` (red, then green, reusing what exists; for a feature, the spec's examples
+  first; for UI, a real browser run). They work from git and your files. They are the same skills the `ai-sop` plugin holds.
 - **Reminder:** when a change touches C#, Java, Kotlin or Scala, a Stop hook reminds the agent to run `check_dependencies` before
   reporting the work done. It never blocks. Turn it off with `CCA_NUDGE=off`.
+
+## ai-sop: a standard operating procedure for AI agents (no scan, any repository)
+
+`claude plugin install ai-sop@canine`, then ask your AI to set the repository up for AI agents, or to bring an earlier setup up
+to date. The skill `ai-sop` finds where the repository stands on four levels of autonomy (you operate, you collaborate, you
+are consulted, you approve), asks which level the project should run at and whether it can be reached, then closes the gaps:
+
+- `adr-discover` and `adr-target`: the decisions the code already keeps, and the few it should have made, written as ADRs with
+  their evidence, including the disciplines of the patterns it uses (domain-driven design, vertical slices, event sourcing,
+  events, CQRS, CRUD, read models); where two patterns pull apart, your AI asks you which way the code should go; `adr-enforce`: every decision a build error or a test, strongest first, today's breaches listed so they can only
+  shrink, each check proven to fail on a planted breach, and a check that no decision is left without one.
+- `spec-by-example`: a feature as rules with examples and open questions, answered before code, each example a test; one test
+  layout for every feature. `test-first`, `lock-boundaries`, `improve-architecture` and `review-change` as above.
+- At Level 4, `build-control`: cases with a known answer and cases where the right action is none, hidden from the agent doing the
+  work, and a gate that accepts or rejects a change by itself; `approval-points`: where the agent stops and asks you, written down
+  and guarded.
+
+Per language (`languages/`): the strongest checks the language has, the test tools to use where a repository has none, and how
+examples become tests, for C#, TypeScript and JavaScript, Python, Java, Kotlin, Scala, Go, Rust, Swift, Dart, Ruby, PHP,
+Elixir and Erlang; for any other language, the same rules with its own tools. It records what it did in
+`.ai-sop/state.json`, so running it again applies only what is new and never overwrites a decision you edited.
 
 ## Assay
 
@@ -92,6 +114,12 @@ One MCP server for every product: `/mcp/cca`.
 `/cca-fix` says which version it is, and the `cca` server says which version is the newest: when yours is older, your AI tells
 you once and goes on with the work. It never updates itself. To update in Claude Code: `/plugin marketplace update canine`, or
 switch on auto-update for `canine` under `/plugin`, Marketplaces.
+
+### cca 5.6.0
+
+- `test-first` builds a feature from its spec's examples first, and checks a change to what users see in a real browser.
+- The skills that need no scan are also in the new `ai-sop` plugin, which sets a repository up for AI agents at the autonomy
+  level you choose.
 
 ### cca 5.1.0
 

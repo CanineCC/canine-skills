@@ -1,0 +1,5 @@
+# Every Credo disable comment and every @compile {:no_warn_undefined, ...} in the source, one line per exemption:
+# `<path from the root>: <Credo check or no_warn_undefined>`, then the ADR and why. Checked by LintExemptionsTest: an
+# exemption not listed here fails, and a line here that no exemption matches any more fails, so the list only shrinks.
+# Never add a line to make a new finding pass without the person's yes.
+# lib/shop/legacy/import.ex: Credo.Check.Refactor.Nesting  # ADR-0009 the import mirrors the supplier's format; question for the owner: rewrite it?

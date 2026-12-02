@@ -1,0 +1,5 @@
+# Every WartRemover suppression in the source, one line per annotation that names the wart: `<path from the root>: <Wart>`,
+# then the ADR and why. Checked by WartSuppressionsAreListedTest: a suppression not listed here fails, and a line here
+# that no suppression matches any more fails, so the list only shrinks. Never add a line to make a new breach pass
+# without the person's yes.
+# src/main/scala/com/acme/interop/JdbcRows.scala: Null  # ADR-0007 the JDBC driver returns null for SQL NULL; question for the owner: wrap in Option here?

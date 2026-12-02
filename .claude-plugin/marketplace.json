@@ -14,6 +14,11 @@
       "name": "assay",
       "source": "./assay",
       "description": "Assay: read your codebases' decision reports and what each finding means for the deal. Read-only"
+    },
+    {
+      "name": "ai-sop",
+      "source": "./ai-sop",
+      "description": "A standard operating procedure for AI agents in your repository: choose the autonomy level (up to Level 4, Approver), then get there with ADRs enforced by the build, test-first, specification by example, browser checks for UI and a hidden control. Needs no scan. Run it again to bring the setup up to date"
     }
   ]
 }

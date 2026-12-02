@@ -1,0 +1,8 @@
+{
+  "name": "ai-sop",
+  "version": "0.15.0",
+  "description": "A standard operating procedure for AI agents in your repository: choose the autonomy level the project should run at (up to Level 4, where your AI works on its own and you approve only at set points), then get there: architecture decisions found and written as ADRs, every ADR enforced by the compiler or a test, test-first and specification by example as standing orders, UI checked in a real browser, and a hidden control that tells whether a change really moved the work forward. Run it again at any time to bring the setup up to date",
+  "author": {
+    "name": "Canine"
+  }
+}

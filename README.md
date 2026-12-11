@@ -8,6 +8,18 @@ what reading files cannot: the whole repository at once, its git history, today'
 held. Four more skills work from your repository alone, with no scan: improve the architecture where it hurts, lock today's module
 boundaries into a check, review a change against the whole repository, and build test-first. Open source (MIT).
 
+## About these skills
+
+The skills are free, open source and offered as they are. They are our own way of working, written down for an AI agent: steps,
+rules and checks for one kind of work each. They are not one of our products, and nothing you buy from us depends on them.
+
+A skill is a preset workflow, and research suggests preset workflows help some models more than others. Microsoft Research's
+Freehand study ([arXiv 2612.02442](https://arxiv.org/abs/2612.02442)) found that the strongest models did better with a minimal
+harness (one shell, a short prompt and a meter for context, cost and time) than with their own first-party harnesses, while
+weaker models still gained from preset workflows. If you work with one of the strongest models, try a task with and without a
+skill, and keep what gives the better result. What the skills read from the `cca` MCP server (findings, scores, history) is
+data, and it is as useful to an agent that follows no skill at all.
+
 ## Get them
 
 **The easy way: ask your AI.** Paste this into your AI tool:

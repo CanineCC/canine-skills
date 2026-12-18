@@ -127,6 +127,13 @@ Elixir and Erlang; for any other language, the same rules with its own tools. It
 you once and goes on with the work. It never updates itself. To update in Claude Code: `/plugin marketplace update canine`, or
 switch on auto-update for `canine` under `/plugin`, Marketplaces.
 
+### cca 5.7.0
+
+- When a repository has no pipeline that checks each change, `/cca-fix` offers to set up Canine Code Linter (CCL), the free
+  linter, from its published setup answers at https://ccl.canine.dev/api/v1/setup/index.json, and only with your yes. If the
+  answers cannot be read it says so and stops: it never writes a pipeline from memory.
+- A finding that is wrong in one place is ignored by its fingerprint (`ccl ignore`), not by switching the whole rule off.
+
 ### cca 5.6.0
 
 - `test-first` builds a feature from its spec's examples first, and checks a change to what users see in a real browser.

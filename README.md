@@ -127,6 +127,12 @@ Elixir and Erlang; for any other language, the same rules with its own tools. It
 you once and goes on with the work. It never updates itself. To update in Claude Code: `/plugin marketplace update canine`, or
 switch on auto-update for `canine` under `/plugin`, Marketplaces.
 
+### cca 5.8.0
+
+- When `/cca-fix` sets up Canine Code Linter (CCL) in a pipeline, it picks the image for the repository's languages from the setup
+  index (C# is in every image; TypeScript or JavaScript, Go, Python, Java, and pipelines and Docker files are parts of their own), so
+  the pipeline downloads only what the repository needs.
+
 ### cca 5.7.0
 
 - When a repository has no pipeline that checks each change, `/cca-fix` offers to set up Canine Code Linter (CCL), the free

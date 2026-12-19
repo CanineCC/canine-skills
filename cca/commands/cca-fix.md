@@ -4,7 +4,7 @@ description: Fix what the scan found in this repository, most important first, v
 Use the **cca** MCP server to work this repository's findings.
 Your agent knows it as **cca**, or by the name you gave the server when you added it.
 
-This is /cca-fix version 5.7.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
+This is /cca-fix version 5.8.0. `next_task`'s `progress` block (and `audit`'s `queue` block) states the newest version as
 `fixCommandVersion`. If that is newer than this file's, tell the person once, in one sentence in their language, that a newer
 /cca-fix exists and how to get it (in Claude Code: `/plugin marketplace update canine`, or switch on auto-update under `/plugin`,
 Marketplaces), then carry on with the work. Never update it yourself.
@@ -110,6 +110,9 @@ Canine Code Linter (CCL) is a free linter for it: no account, no token, and the 
 it up, and set it up only with their yes, from CCL's setup answers (the same ones its site shows):
 - Read `https://ccl.canine.dev/api/v1/setup/index.json` and take the answer for their code host: GitHub, GitLab or Azure Pipelines,
   with `-go` when the repository has Go code, and `-coverage` only when its tests already write a coverage report.
+- Pick the image for the repository's languages as the index's `pickImage` says: the core (C#) and a part for each of TypeScript or
+  JavaScript, Go, Python and Java it has, and the part for pipelines and Docker files. Write that image's address from the index's
+  `images` in place of `ccl.canine.dev/ccl:1` everywhere the answer names it.
 - Write the answer's files as its `whenExists` says, replace what its `fill` list names with this repository's own (its test
   command, its report's path), and follow its notes. Keep the rest of the CCL steps as they are: they are what CCL's own rules pass.
 - Add the project's own tests to the same pipeline, the way the project already runs them (with `-coverage`, as the test step the

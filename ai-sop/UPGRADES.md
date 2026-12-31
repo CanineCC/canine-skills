@@ -4,6 +4,22 @@ A repository records the plugin version it was last brought up to (`.ai-sop/stat
 every entry above that version, oldest first, and applies it. Each entry says what changed and what a rerun does about it.
 Every version of this plugin has an entry here, even when a rerun has nothing to do.
 
+## 0.15.2
+
+The tests of the C# architecture analyzer (`languages/csharp/Architecture.Analyzers.Tests`) use xUnit v3 (`xunit.v3.mtp-off` 4.0.4,
+`xunit.runner.visualstudio` 4.0.2, `<OutputType>Exe</OutputType>`): the publisher has deprecated `xunit` 2. A rerun in a C#
+repository: copy the test project's csproj over the one it has. The repository's own test projects stay on the xUnit they use.
+
+## 0.15.1
+
+The approval-point hook (`templates/approval/protect_paths.py`) no longer opens every approval point when it cannot read
+`.ai-sop/protected-paths.txt` (unreadable, or not UTF-8): it refuses the edit and says the file needs fixing first. Before,
+any error inside it let the edit through silently. A rerun: copy the template over `.ai-sop/protect_paths.py` (the wiring in
+`.claude/settings.json` is unchanged).
+
+The Rust spec check (`languages/rust/specs/specs_match_their_examples.rs`) fails when it cannot read the spec folder, instead of
+passing with no specs read; a missing folder still means no specs. A rerun in a Rust repository: copy it over the test of that name.
+
 ## 0.15.0
 
 Language files for Ruby, PHP, Erlang and Elixir, completing the fifteen: C#, TypeScript and JavaScript, Python, Java, Go,

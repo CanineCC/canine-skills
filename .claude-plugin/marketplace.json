@@ -19,6 +19,11 @@
       "name": "ai-sop",
       "source": "./ai-sop",
       "description": "A standard operating procedure for AI agents in your repository: choose the autonomy level (up to Level 4, Approver), then get there with ADRs enforced by the build, test-first, specification by example, browser checks for UI and a hidden control. Needs no scan. Run it again to bring the setup up to date"
+    },
+    {
+      "name": "id0",
+      "source": "./id0",
+      "description": "ID0: your AI takes the work that waits on your products, one task at a time, and the hooks that keep the Sessions page true. Reads and writes through the id0 MCP server, which you sign in to"
     }
   ]
 }

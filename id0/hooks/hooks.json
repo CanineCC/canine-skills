@@ -1,0 +1,72 @@
+{
+  "description": "Tell ID0 what happened to this session: a small script sends one word and its running number, and after a failure the kind of error; nothing of what the chat says, and only from a chat that uses ID0.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__plugin_id0_id0__next",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" key\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" key } catch { }; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" stopped\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" stopped } catch { }; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" ended\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" ended } catch { }; exit 0"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" waiting\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" waiting } catch { }; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" failed\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" failed } catch { }; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nbash \"$CLAUDE_PLUGIN_ROOT/hooks/report.sh\" working\nexit 0\n#> > $null\ntry { Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue } catch { }; try { & \"$env:CLAUDE_PLUGIN_ROOT/hooks/report.ps1\" working } catch { }; exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

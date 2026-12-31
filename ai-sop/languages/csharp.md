@@ -111,7 +111,7 @@ Use what the repository already has when it works. Where it has nothing:
 
 | Need | Pick | Why |
 |---|---|---|
-| Test framework | xUnit | Plain code, a new class instance per test, one test runs from the command line (`dotnet test --filter`), the most common choice in current .NET code |
+| Test framework | xUnit v3: `xunit.v3.mtp-off` with `xunit.runner.visualstudio` 4.0.2 or later and `<OutputType>Exe</OutputType>`; a repository on `xunit` 2 keeps it until its own upgrade, but the publisher no longer develops it | Plain code, a new class instance per test, one test runs from the command line (`dotnet test --filter`), the most common choice in current .NET code |
 | Assertions | Shouldly, or xUnit's own `Assert` | Failure messages show expected and actual; MIT licence. FluentAssertions from version 8 needs a paid licence for commercial use: keep version 7 where it exists, do not add version 8 without one |
 | Test doubles | Hand-written fakes; NSubstitute where a library is wanted | Mock only what crosses a process boundary (network, clock, randomness, a paid API). Moq 4.20.0 shipped a sponsorship component that read the developer's e-mail address; if Moq is kept, stay on a version without it |
 | HTTP seam | `WebApplicationFactory` (Microsoft.AspNetCore.Mvc.Testing) | Drives the real pipeline in process |

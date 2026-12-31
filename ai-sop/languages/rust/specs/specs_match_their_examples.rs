@@ -135,7 +135,13 @@ fn example_id(function: &str) -> Option<String> {
 
 fn read_specs() -> Vec<Spec> {
     let folder = repository_root().join(SPEC_FOLDER);
-    let Ok(entries) = fs::read_dir(&folder) else { return Vec::new() };
+    // No spec folder means no specs to check, so an empty list is the right answer; any other failure to read it fails the
+    // check instead of passing it with nothing read.
+    let entries = match fs::read_dir(&folder) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Vec::new(),
+        Err(e) => panic!("cannot read the spec folder {}: {e}", folder.display()),
+    };
     let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "md")).collect();
     files.sort();
     files

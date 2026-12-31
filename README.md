@@ -121,6 +121,17 @@ Elixir and Erlang; for any other language, the same rules with its own tools. It
   report points to. With no Assay key but the `cca` server connected, it writes the memo from that project's latest scan and says that
   nothing in it is verified.
 
+## ID0
+
+For people whose organisation uses ID0. Install it with `claude plugin install id0@canine`, then type `/mcp`, pick `id0` and sign in: there is no key.
+
+- **Command** `/id0:id0`: your AI takes the next task that waits for it, does it, hands it in and takes the next, until there is none.
+  With text after the command it hands that in first: an idea, a bug, a wish, a customer's mail.
+- **MCP server `id0`** at `https://app.id0.canine.dev/mcp`. Allow `mcp__plugin_id0_id0__*`.
+- **Hooks** that keep the Sessions page true: they tell ID0 when a chat that uses it works, waits, stops or fails. They send one word, a
+  running number and, after a failure, the kind of error, and nothing of what the chat says. A chat that never asked ID0 for work sends
+  nothing.
+
 ## What changed
 
 `/cca-fix` says which version it is, and the `cca` server says which version is the newest: when yours is older, your AI tells

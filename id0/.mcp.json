@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "id0": {
+      "type": "http",
+      "url": "https://app.id0.canine.dev/mcp",
+      "headers": {
+        "X-Session-Reports": "script"
+      }
+    }
+  }
+}
